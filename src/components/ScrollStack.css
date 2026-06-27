@@ -1,0 +1,44 @@
+/* ── Window-scroll mode: scroller is just a flow wrapper, not a scroll container ── */
+.scroll-stack-scroller {
+  position: relative;
+  width: 100%;
+}
+
+/* ── Self-scroll mode (useWindowScroll=false): isolated container ── */
+.scroll-stack-scroller.self-scroll {
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: visible;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  will-change: scroll-position;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+.scroll-stack-inner {
+  width: 100%;
+}
+
+/* Self-scroll mode gets padding for scroll travel room */
+.scroll-stack-scroller.self-scroll .scroll-stack-inner {
+  padding: 10vh 0 50rem;
+  min-height: 100vh;
+}
+
+.scroll-stack-card {
+  transform-origin: top center;
+  will-change: transform, filter;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.scroll-stack-end {
+  width: 100%;
+  height: 1px;
+}
